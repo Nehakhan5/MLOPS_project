@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    container_name: ai-alert-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./ai_alerts.db
+      - MODEL_DIR=models
+    volumes:
+      - .:/app
+
+  dashboard:
+    build: .
+    container_name: ai-alert-dashboard
+    command: streamlit run dashboard/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - .:/app

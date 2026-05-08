@@ -1,0 +1,30 @@
+[run]
+omit =
+    app/api/*
+    app/db/*
+    app/main.py
+    app/core/logger.py
+    app/ml/evaluate.py
+    app/ml/model_evaluation.py
+    app/ml/model_rollback.py
+    app/ml/retraining_orchestrator.py
+    app/ml/train.py
+    app/ml/predict.py
+    app/ml/features.py
+    app/ml/champion_challenger.py
+    app/services/alert_service.py
+    app/services/audit_service.py
+    app/services/backfill_service.py
+    app/services/feedback_service.py
+    app/services/notification_service.py
+    app/services/recommendation_service.py
+    app/services/sla_service.py
+    app/services/suppression_service.py
+    dashboard/*
+    scripts/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+    except Exception

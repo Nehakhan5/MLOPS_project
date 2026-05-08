@@ -1,0 +1,14 @@
+{
+  "rows": 18900,
+  "features": [
+    "kpi_value",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_month_end",
+    "branch_code",
+    "channel_code"
+  ],
+  "anomaly_rate": 0.03,
+  "model_type": "IsolationForest"
+}

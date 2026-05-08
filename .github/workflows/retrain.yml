@@ -1,0 +1,27 @@
+name: Scheduled Retraining
+
+on:
+  schedule:
+    # Every Sunday at 02:00 UTC. Adjust for local bank maintenance windows.
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force retraining even when no drift is detected"
+        required: false
+        default: "false"
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger drift-aware retraining API
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          API_KEY: ${{ secrets.API_KEY }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          curl -sS -X POST "$API_BASE_URL/models/retrain" \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: $API_KEY" \
+            -d "{\"force\": $FORCE, \"trigger_type\": \"github_actions_cron\"}"

@@ -1,0 +1,15 @@
+artifact_uri: file:///D:/ai-alert-management-v2/ai-alert-management-v2/mlruns/203637844463993162/27998e1846ba4a04b10c03b78d6797d5/artifacts
+end_time: 1778266043677
+entry_point_name: ''
+experiment_id: '203637844463993162'
+lifecycle_stage: active
+run_id: 27998e1846ba4a04b10c03b78d6797d5
+run_name: isolation_forest_v1
+run_uuid: 27998e1846ba4a04b10c03b78d6797d5
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1778266031085
+status: 3
+tags: []
+user_id: Com Plus

@@ -1,0 +1,34 @@
+stages:
+  generate_data:
+    cmd: python scripts/generate_sample_data.py
+    outs:
+      - data/sample_mis_data.csv
+
+  seed_db:
+    cmd: python scripts/seed_db.py
+    deps:
+      - data/sample_mis_data.csv
+      - scripts/seed_db.py
+
+  train_model:
+    cmd: python scripts/run_training.py
+    deps:
+      - data/sample_mis_data.csv
+      - app/ml/train.py
+    outs:
+      - models/isolation_forest.joblib
+      - models/isolation_forest_metrics.json
+
+  backfill_historical_data:
+    cmd: python scripts/backfill_historical_data.py --csv data/sample_mis_data.csv --partitions data/backfill_partitions
+    deps:
+      - data/sample_mis_data.csv
+      - scripts/backfill_historical_data.py
+    outs:
+      - data/backfill_partitions
+
+  drift_aware_retraining:
+    cmd: python scripts/run_retraining.py
+    deps:
+      - app/ml/retraining_orchestrator.py
+      - app/services/monitoring_service.py
